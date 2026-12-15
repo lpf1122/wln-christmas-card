@@ -4,10 +4,34 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#fbfaf9"><link rel="icon" href="data:,">
-  <title>纸上来信</title><link rel="stylesheet" href="./vendor/fonts/fonts.css"><link rel="stylesheet" href="./paper.css">
+  <title>圣诞惊喜 · 即将开启</title><link rel="stylesheet" href="./vendor/fonts/fonts.css"><link rel="stylesheet" href="./paper.css"><link rel="stylesheet" href="./gate.css">
 </head>
 <body>
-  <main data-renderer="loading">
+  <section class="time-gate" id="timeGate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M32 8v48M10.4 20l43.2 24M53.6 20 10.4 44"/>
+          <path d="m32 14-4.5 4.5M32 14l4.5 4.5M32 50l-4.5-4.5M32 50l4.5-4.5M16.5 24l6.1-.9M16.5 24l2.3 5.7M47.5 40l-6.1.9M47.5 40l-2.3-5.7M47.5 24l-6.1-.9M47.5 24l-2.3 5.7M16.5 40l6.1.9M16.5 40l2.3-5.7"/>
+          <circle cx="32" cy="32" r="5.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <p class="gate-kicker">A WINTER SURPRISE</p>
+      <h2 class="gate-title" id="gateTitle">圣诞惊喜</h2>
+      <p class="gate-note">这份冬夜来信，将在<br><strong>12 月 25 日 00:00</strong> 准时开启</p>
+      <div class="gate-countdown" id="gateCountdown" role="timer" aria-label="距离开启还有">
+        <div class="time-unit"><span id="gateDays">--</span><small>天</small></div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit"><span id="gateHours">--</span><small>时</small></div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit"><span id="gateMinutes">--</span><small>分</small></div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit"><span id="gateSeconds">--</span><small>秒</small></div>
+      </div>
+      <p class="gate-timezone">北京时间 · 12.25</p>
+    </div>
+  </section>
+  <main id="cardApp" data-renderer="loading" hidden>
     <header><h1>纸雕贺卡</h1></header>
     <div class="stage" id="stage">
       <img class="proof" src="./art/cover.webp" alt="纸雕贺卡封面" draggable="false">
@@ -43,7 +67,7 @@
     <a id="credit" class="credit" href="https://github.com/dongliang1993/3d-card-master" target="_blank" rel="noopener noreferrer">Made with 3d-card-master</a>
     <p id="status" role="status" class="notice">本地预览：在本目录运行 python3 -m http.server 8000 --bind 127.0.0.1，再打开 http://127.0.0.1:8000/。</p>
   </main>
-  <noscript>请启用 JavaScript 来翻开贺卡。</noscript>
-  <script type="module" src="./app.js"></script>
+  <noscript>请启用 JavaScript 来查看开启倒计时并翻开贺卡。</noscript>
+  <script type="module" src="./gate.js"></script>
 </body>
 </html>
