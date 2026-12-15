@@ -199,6 +199,10 @@ export async function createScene(canvas, card) {
   if (!canvas || typeof canvas.getContext !== "function") {
     throw new Error("createScene: a canvas element is required");
   }
+  const mobileQuality =
+    typeof window !== "undefined" &&
+    (window.innerWidth <= 720 ||
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches));
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -206,7 +210,7 @@ export async function createScene(canvas, card) {
     alpha: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -230,7 +234,8 @@ export async function createScene(canvas, card) {
   const key = new THREE.DirectionalLight(0xfff8f0, 1.45);
   key.position.set(6.8, 4.8, 3.2);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  const shadowSize = mobileQuality ? 512 : 1024;
+  key.shadow.mapSize.set(shadowSize, shadowSize);
   key.shadow.camera.near = 1;
   key.shadow.camera.far = 20;
   key.shadow.camera.left = -4;
@@ -623,7 +628,7 @@ export async function createScene(canvas, card) {
   const motion = reducedMotion ? 0 : 1;
   const hingeParams = reducedMotion ? HINGE_SPRING_REDUCED : undefined;
 
-  const burstCount = reducedMotion ? 24 : 110;
+  const burstCount = reducedMotion ? 24 : mobileQuality ? 72 : 110;
   const burstPositions = new Float32Array(burstCount * 3);
   const burstVelocities = new Float32Array(burstCount * 3);
   const burstGeo = new THREE.BufferGeometry();

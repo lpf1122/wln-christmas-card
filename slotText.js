@@ -73,7 +73,7 @@ export function formatSlotParts(slot, raw) {
   if (!text) return null;
   if (slot === "greeting") {
     // If sender already wrote a Chinese salutation (e.g. "亲爱的 Lan，"), keep as-is.
-    if (/^(亲爱的|致|给|敬爱的)/.test(text)) {
+    if (/^(亲爱的|致|给|敬爱的)/.test(text) || /[：:]$/.test(text)) {
       return { prefix: "", core: text, suffix: "" };
     }
     const core = text.replace(/^\s*dear\b\s*/i, "").replace(/[\s,，]+$/, "");
